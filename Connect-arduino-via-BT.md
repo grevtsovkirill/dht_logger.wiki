@@ -1,13 +1,21 @@
 ## Pair RPi and arduino
 
-From RPi:
-
+From RPi start bluetooth service wit ```sudo bluetoothctl ``` and configure following settings:
 ```
-sudo bluetoothctl 
 discoverable on
 pairable on
 agent on
 default-agent
 scan on
 ```
-
+Select from the list address corresponding to signal from Arduino, in my case it is ```HC-05``` module. Pair devices:
+```pair 98:D3:31:B1:E0:B9
+Attempting to pair with 98:D3:31:B1:E0:B9
+[CHG] Device 98:D3:31:B1:E0:B9 Connected: yes
+Request PIN code
+[agent] Enter PIN code
+[CHG] Device 98:D3:31:B1:E0:B9 UUIDs: 00001101-0000-1000-8000-00805f9b34fb
+[CHG] Device 98:D3:31:B1:E0:B9 ServicesResolved: yes
+[CHG] Device 98:D3:31:B1:E0:B9 Paired: yes
+Pairing successful
+```
