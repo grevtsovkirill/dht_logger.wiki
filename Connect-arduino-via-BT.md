@@ -32,3 +32,6 @@ Now, test read information:
 cat /dev/rfcomm0
      Temperature = 18.00 Humidity = 21.00
 ```
+
+## Read serial port with python
+install PySerial: ```pip install pyserial```
