@@ -1,6 +1,7 @@
 ## Pair RPi and arduino
 
-From RPi start bluetooth service wit ```sudo bluetoothctl ``` and configure following settings:
+From RPi start bluetooth service with ```sudo service bluetooth start```.
+Launch control ```sudo bluetoothctl ``` and configure following settings:
 ```
 discoverable on
 pairable on
@@ -18,4 +19,16 @@ Request PIN code
 [CHG] Device 98:D3:31:B1:E0:B9 ServicesResolved: yes
 [CHG] Device 98:D3:31:B1:E0:B9 Paired: yes
 Pairing successful
+```
+
+## Readings from arduino
+Create serial port reading from BT:
+```
+sudo rfcomm bind 0 98:D3:31:B1:E0:B9
+```
+
+Now, test read information:
+```
+cat /dev/rfcomm0
+     Temperature = 18.00 Humidity = 21.00
 ```
